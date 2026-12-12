@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><title>Piekarze F1</title>
+<html lang="pl"><head><meta charset="utf-8"><title>Piekarze</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 // GitHub Pages nie ma osobnych plików dla adresów typu /nazwa-repo/wdc.
-// Ten plik przekierowuje na stronę główną, a index.html odtwarza właściwą podstronę.
+// Ten plik przekierowuje na stronę główną (F1) lub na f2/ (liga F2), a index.html odtwarza właściwą podstronę.
 var KEEP=1; // 1 = adres w postaci uzytkownik.github.io/nazwa-repo/... ; 0 = własna domena w katalogu głównym
-var l=location,seg=l.pathname.split('/').filter(Boolean),base='/'+seg.slice(0,KEEP).join('/')+(KEEP?'/':''),rest=seg.slice(KEEP).join('/');
-l.replace(l.origin+base+'?r='+encodeURIComponent(rest)+l.hash);
+var l=location,seg=l.pathname.split('/').filter(Boolean),base='/'+seg.slice(0,KEEP).join('/')+(KEEP?'/':''),rs=seg.slice(KEEP);
+// podstrona ligi F2 (katalog f2/) ma własny index.html – adresy typu /repo/f2/wdc wracają do niej
+if(rs[0]==='f2'){base+='f2/';rs=rs.slice(1)}
+l.replace(l.origin+base+'?r='+encodeURIComponent(rs.join('/'))+l.hash);
 </script></head><body style="font-family:system-ui;background:#15171c;color:#fff;padding:24px">Przekierowanie…</body></html>
